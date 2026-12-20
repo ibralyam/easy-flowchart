@@ -1,0 +1,20 @@
+{
+  "bg": "#ffffff",
+  "line": "#333333",
+  "text": "#1b1b1b",
+  "muted": "#555555",
+  "stroke": "#3a3a3a",
+  "strokeWidth": 1.25,
+  "lineWidth": 1.4,
+  "declare": "#fff7b0",
+  "input": "#bcd9f5",
+  "output": "#c5e9c0",
+  "assign": "#ffddb0",
+  "call": "#ebcdeb",
+  "if": "#f8cbd2",
+  "while": "#d8ccf0",
+  "for": "#d8ccf0",
+  "do": "#d8ccf0",
+  "terminal": "#e2e2e2",
+  "other": "#eeeeee"
+}

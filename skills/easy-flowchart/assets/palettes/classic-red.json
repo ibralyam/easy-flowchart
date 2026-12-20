@@ -1,0 +1,40 @@
+{
+  "bg": "#ffffff",
+  "line": "#111111",
+  "text": "#111111",
+  "muted": "#595959",
+  "stroke": "#111111",
+  "strokeWidth": 1.5,
+  "lineWidth": 1.5,
+  "declare": "#ffffff",
+  "assign": "#ffffff",
+  "call": "#ffffff",
+  "other": "#ffffff",
+  "input": "#f0f0f0",
+  "output": "#f0f0f0",
+  "if": {
+    "fill": "#f8e3e3",
+    "stroke": "#c81e1e",
+    "width": 2
+  },
+  "while": {
+    "fill": "#f8e3e3",
+    "stroke": "#c81e1e",
+    "width": 2
+  },
+  "for": {
+    "fill": "#f8e3e3",
+    "stroke": "#c81e1e",
+    "width": 2
+  },
+  "do": {
+    "fill": "#f8e3e3",
+    "stroke": "#c81e1e",
+    "width": 2
+  },
+  "terminal": {
+    "fill": "#c81e1e",
+    "stroke": "#c81e1e",
+    "text": "#ffffff"
+  }
+}
