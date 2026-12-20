@@ -1,0 +1,10 @@
+{
+  "name": "easy-flowchart",
+  "version": "1.2.0",
+  "description": "Make, fix and preview Flowgorithm (.fprg) flowcharts from a prompt, code or pseudocode. Validates the file and draws a PNG/SVG preview.",
+  "author": { "name": "ibralyam" },
+  "homepage": "https://github.com/ibralyam/easy-flowchart",
+  "repository": "https://github.com/ibralyam/easy-flowchart",
+  "license": "MIT",
+  "keywords": ["flowchart", "flowgorithm", "fprg", "algorithm", "education"]
+}

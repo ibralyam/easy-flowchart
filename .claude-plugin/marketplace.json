@@ -1,0 +1,12 @@
+{
+  "name": "easy-flowchart-skills",
+  "description": "Skills for making Flowgorithm flowcharts with AI",
+  "owner": { "name": "ibralyam" },
+  "plugins": [
+    {
+      "name": "easy-flowchart",
+      "source": "./",
+      "description": "Make, fix and preview Flowgorithm (.fprg) flowcharts from a prompt, code or pseudocode."
+    }
+  ]
+}
