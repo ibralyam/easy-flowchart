@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes><attribute name="name" value="Pattern check"/></attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<declare name="choice, age, i" type="Integer" array="False" size=""/>
+<declare name="scores" type="Integer" array="True" size="5"/>
+<assign variable="choice" expression="0"/>
+<while expression="choice != 3">
+    <output expression="&quot;1 Add, 2 List, 3 Quit: &quot;" newline="True"/>
+    <input variable="choice"/>
+    <if expression="choice == 1">
+        <then><output expression="&quot;Adding an item&quot;" newline="True"/></then>
+        <else>
+            <if expression="choice == 2">
+                <then><output expression="&quot;Listing items&quot;" newline="True"/></then>
+                <else/>
+            </if>
+        </else>
+    </if>
+</while>
+<output expression="&quot;Age (1 to 120): &quot;" newline="True"/>
+<input variable="age"/>
+<while expression="age &lt; 1 Or age &gt; 120">
+    <output expression="&quot;Invalid. Age (1 to 120): &quot;" newline="True"/>
+    <input variable="age"/>
+</while>
+<for variable="i" start="0" end="4" direction="inc" step="1">
+    <output expression="&quot;Score &quot; &amp; (i + 1) &amp; &quot;: &quot;" newline="True"/>
+    <input variable="scores[i]"/>
+</for>
+    </body>
+  </function>
+</flowgorithm>
