@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Sum of even numbers"/>
+        <attribute name="authors" value="easy-flowchart"/>
+        <attribute name="about" value="Adds up the even numbers from 1 to an upper limit"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n, i, total" type="Integer" array="False" size=""/>
+            <assign variable="total" expression="0"/>
+            <output expression="&quot;Enter the upper limit: &quot;" newline="True"/>
+            <input variable="n"/>
+            <for variable="i" start="1" end="n" direction="inc" step="1">
+                <if expression="i Mod 2 == 0">
+                    <then>
+                        <assign variable="total" expression="total + i"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <output expression="&quot;Sum of even numbers: &quot; &amp; total" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Fuel-injected scooter start sequence"/>
+        <attribute name="authors" value="easy-flowchart"/>
+        <attribute name="about" value="From key on to riding away: pump prime, starter, injection and ignition, idle, throttle. Simplified teaching model with illustrative thresholds"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="battery, temp, duration" type="Real" array="False" size=""/>
+            <declare name="attempts, rpm" type="Integer" array="False" size=""/>
+            <declare name="fuel, method, brakeHeld" type="String" array="False" size=""/>
+            <declare name="running, cranking" type="Boolean" array="False" size=""/>
+            <assign variable="running" expression="False"/>
+            <assign variable="cranking" expression="False"/>
+            <assign variable="attempts" expression="0"/>
+            <assign variable="rpm" expression="0"/>
+            <output expression="&quot;Battery voltage: &quot;" newline="True"/>
+            <input variable="battery"/>
+            <if expression="battery &lt; 11.5">
+                <then>
+                    <output expression="&quot;Weak battery, electric start may fail. Use the kick starter&quot;" newline="True"/>
+                    <assign variable="method" expression="&quot;kick&quot;"/>
+                </then>
+                <else>
+                    <assign variable="method" expression="&quot;electric&quot;"/>
+                </else>
+            </if>
+            <output expression="&quot;Enough fuel in the tank (y/n): &quot;" newline="True"/>
+            <input variable="fuel"/>
+            <output expression="&quot;Engine temperature in Celsius: &quot;" newline="True"/>
+            <input variable="temp"/>
+            <call expression="IgnitionOn()"/>
+            <while expression="(Not running) And (attempts &lt; 3) And (fuel == &quot;y&quot;)">
+                <assign variable="attempts" expression="attempts + 1"/>
+                <assign variable="cranking" expression="False"/>
+                <if expression="method == &quot;electric&quot;">
+                    <then>
+                        <output expression="&quot;Brake lever pulled and start button pressed (y/n): &quot;" newline="True"/>
+                        <input variable="brakeHeld"/>
+                        <if expression="brakeHeld == &quot;y&quot;">
+                            <then>
+                                <output expression="&quot;Starter relay closes, the starter motor turns the crankshaft&quot;" newline="True"/>
+                                <assign variable="cranking" expression="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Starter is locked out without the brake. Pull the brake and retry&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <output expression="&quot;Kick starter pressed, crankshaft turns&quot;" newline="True"/>
+                        <assign variable="cranking" expression="True"/>
+                    </else>
+                </if>
+                <if expression="cranking == True">
+                    <then>
+                        <output expression="&quot;Crankshaft position sensor reads engine speed&quot;" newline="True"/>
+                        <assign variable="duration" expression="InjectionTime(temp)"/>
+                        <output expression="&quot;ECU opens the injector for &quot; &amp; duration &amp; &quot; ms and fires the spark plug&quot;" newline="True"/>
+                        <output expression="&quot;Engine speed read after cranking (rpm): &quot;" newline="True"/>
+                        <input variable="rpm"/>
+                        <if expression="rpm &gt; 400">
+                            <then>
+                                <assign variable="running" expression="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Engine did not catch. Attempt &quot; &amp; attempts" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </while>
+            <if expression="running == True">
+                <then>
+                    <output expression="&quot;Engine running, the one-way clutch releases the starter&quot;" newline="True"/>
+                    <output expression="&quot;ECU holds idle speed from sensor data, rpm &quot; &amp; rpm" newline="True"/>
+                    <if expression="temp &lt; 40">
+                        <then>
+                            <output expression="&quot;Cold engine. Warm up for 1 to 2 minutes&quot;" newline="True"/>
+                        </then>
+                        <else/>
+                    </if>
+                    <output expression="&quot;Throttle opens, the throttle position sensor rises, ECU adds fuel&quot;" newline="True"/>
+                    <output expression="&quot;Engine speed rises, the CVT clutch engages, the scooter moves&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="fuel == &quot;y&quot;">
+                        <then>
+                            <output expression="&quot;Failed to start 3 times. Check spark plug, battery, injector and fuse&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;Cannot start. Add fuel first&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="IgnitionOn" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;Key on, ECU wakes up&quot;" newline="True"/>
+            <output expression="&quot;Fuel pump runs briefly and builds pressure&quot;" newline="True"/>
+            <output expression="&quot;Injection warning lamp lights, then goes out&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="InjectionTime" type="Real" variable="result">
+        <parameters>
+            <parameter name="engineTemp" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Real" array="False" size=""/>
+            <assign variable="result" expression="2"/>
+            <if expression="engineTemp &lt; 40">
+                <then>
+                    <assign variable="result" expression="result * 1.5"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

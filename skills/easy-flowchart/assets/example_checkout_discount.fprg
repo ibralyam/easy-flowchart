@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Checkout with discount"/>
+        <attribute name="authors" value="easy-flowchart"/>
+        <attribute name="about" value="Sums item prices in a loop, then applies a discount through a function"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="price, total, payable" type="Real" array="False" size=""/>
+            <declare name="again" type="String" array="False" size=""/>
+            <assign variable="total" expression="0"/>
+            <assign variable="again" expression="&quot;y&quot;"/>
+            <call expression="ShowBanner()"/>
+            <while expression="again == &quot;y&quot;">
+                <output expression="&quot;Item price: &quot;" newline="True"/>
+                <input variable="price"/>
+                <assign variable="total" expression="total + price"/>
+                <output expression="&quot;Add another item (y/n): &quot;" newline="True"/>
+                <input variable="again"/>
+            </while>
+            <assign variable="payable" expression="ApplyDiscount(total)"/>
+            <output expression="&quot;Amount due: &quot; &amp; payable" newline="True"/>
+        </body>
+    </function>
+    <function name="ShowBanner" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;Checkout started&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="ApplyDiscount" type="Real" variable="result">
+        <parameters>
+            <parameter name="amount" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="result" type="Real" array="False" size=""/>
+            <if expression="amount &gt;= 100">
+                <then>
+                    <assign variable="result" expression="amount * 0.9"/>
+                </then>
+                <else>
+                    <assign variable="result" expression="amount"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
